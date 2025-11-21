@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                        linear-gradient(45deg, 
+                            #b8c6db 0%,
+                            #8599b3 50%,
+                            #627894 100%);
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            right: -10%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.8) 30%, transparent 31%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.6) 35%, transparent 36%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.4) 40%, transparent 41%);
+            background-size: 200% 200%, 100% 100%, 100% 100%, 100% 100%;
+            transform: rotate(5deg);
+            z-index: 1;
+        }
+
+        /* snow keyframes removed to keep background static */
+
+        @keyframes noise {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-1%, -1%); }
+            20% { transform: translate(1%, 1%); }
+            30% { transform: translate(-2%, -2%); }
+            40% { transform: translate(2%, 2%); }
+            50% { transform: translate(-1%, -1%); }
+            60% { transform: translate(1%, 1%); }
+            70% { transform: translate(-2%, -2%); }
+            80% { transform: translate(2%, 2%); }
+            90% { transform: translate(-1%, -1%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .welcome-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .welcome-container::before {
+            content: '⛷️';
+            position: absolute;
+            font-size: 2rem;
+            top: -2rem;
+            right: -1rem;
+            transform-origin: bottom left;
+        }
+
+        /* ride keyframes removed to keep icon static */
+
+        @keyframes shine {
+            0% { transform: translateX(-200%); }
+            100% { transform: translateX(200%); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #fff;
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .about-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .about-section h2 {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.02);
+        }
+
+        .about-text {
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+
+            .profile-image {
+                margin-right: 2rem;
+            }
+        }
+
+        .welcome-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            filter: blur(5px);
+        }
+
+        .navigation {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navigation h3 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <h3>Navigate</h3>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="career.html">Career</a>
+            <a href="resume.html">Resume</a>
+            <a href="game.html">Game</a>
+        </div>
+    </nav>
+    
+    <div class="welcome-container">
+        <h1>Avery Ellison</h1>
+        <p>Welcome to my website!</p>
+        
+        <div class="about-section">
+            <h2>About Me</h2>
+            <div class="about-content" style="flex-direction:column; align-items:center; gap:2.5rem; width:100%;">
+                <div style="display:flex; flex-direction:row; justify-content:center; align-items:center; gap:3rem; width:100%; flex-wrap:nowrap;">
+                    <img src="images/professional photo.jpeg" alt="Professional Photo 1" class="profile-image">
+                    <img src="images/professional photo 2.jpeg" alt="Professional Photo 2" class="profile-image">
+                </div>
+                <div style="max-width:700px; margin:0 auto; background:rgba(255,255,255,0.18); border-radius:10px; padding:1.5rem 2rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    <p class="about-text" style="color:#222; font-size:1.15rem; text-align:center; font-weight:400; letter-spacing:0.5px;">
+                        Hi, I'm Avery! I'm a business major at the University of Minnesota Duluth. When I'm not busy with classes, you'll find me outside—hiking, backpacking, or snowboarding—anything that gets me moving and enjoying nature. I'm passionate about how businesses work and connect with people, and I love learning what makes things run smoothly. I try to balance my work with the things that keep me grounded and inspired, always looking for new experiences and ways to grow.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

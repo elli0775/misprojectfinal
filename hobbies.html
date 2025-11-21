@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobbies — Avery Ellison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                        linear-gradient(45deg, 
+                            #b8c6db 0%,
+                            #8599b3 50%,
+                            #627894 100%);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            right: -10%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.8) 30%, transparent 31%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.6) 35%, transparent 36%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.4) 40%, transparent 41%);
+            background-size: 200% 200%, 100% 100%, 100% 100%, 100% 100%;
+            transform: rotate(5deg);
+            z-index: 1;
+        }
+
+        /* keep background static */
+
+        .welcome-container, .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 3rem;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        p.lead { color: rgba(255,255,255,0.9); margin-top: 0.5rem; font-weight:300; }
+
+        .hobby-list { margin-top: 1.5rem; display: grid; gap: 1rem; }
+        .hobby { display: flex; gap: 1rem; align-items: center; padding: 0.9rem; border-radius: 6px; background: rgba(255,255,255,0.03); }
+        .hobby .icon { font-size: 1.5rem; width: 40px; text-align: center; }
+        .hobby .title { font-weight: 700; color: #fff; }
+        .hobby .desc { color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+
+        .navigation {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navigation h3 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .hobby-list { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <h3>Navigate</h3>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="career.html">Career</a>
+            <a href="resume.html">Resume</a>
+            <a href="game.html">Game</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Hobbies</h1>
+            <p class="lead">Things I love doing when I'm not studying — simple, outdoors-forward activities that keep me moving.</p>
+        </header>
+
+        <section class="hobby-list">
+            <article class="hobby">
+                <div class="icon">🥾</div>
+                <div>
+                    <div class="title">Hiking</div>
+                    <div class="desc">Exploring trails, day hikes, and multi-day backpacking trips — I love finding new routes and views. My favorite national park is Glacier national and my dream destination is Banff, Canada</div>
+                </div>
+            </article>
+            <article class="hobby">
+                <div class="icon">🏂</div>
+                <div>
+                    <div class="title">Snowboarding</div>
+                    <div class="desc">Chasing fresh snow and spending winters on the mountain — freeride, park, or groomers. My home mountain is buck hill and ive been snowboarding for 3 years.</div>
+                </div>
+            </article>
+            <article class="hobby">
+                <div class="icon">🌲</div>
+                <div>
+                    <div class="title">Anything Outdoors</div>
+                    <div class="desc">From kayaking to trail-running — if it gets me outside, I'm in.</div>
+                </div>
+            </article>
+        </section>
+
+        <section style="margin-top:2.5rem;">
+            <h2 style="color:#fff; font-size:1.3rem; margin-bottom:1rem;">
+            </h2>
+            <div style="display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:center;">
+                <img src="images/canoeing.JPG" alt="Canoeing" style="width:200px; height:200px; object-fit:cover; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+                <img src="images/lutsen.jpeg" alt="Lutsen" style="width:200px; height:200px; object-fit:cover; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+                <img src="images/snowboarding.jpeg" alt="Snowboarding" style="width:200px; height:200px; object-fit:cover; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+            </div>
+        </section>
+    </div>
+</body>
+</html>

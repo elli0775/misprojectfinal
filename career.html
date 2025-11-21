@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                        linear-gradient(45deg, 
+                            #b8c6db 0%,
+                            #8599b3 50%,
+                            #627894 100%);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            right: -10%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.8) 30%, transparent 31%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.6) 35%, transparent 36%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.4) 40%, transparent 41%);
+            background-size: 200% 200%, 100% 100%, 100% 100%, 100% 100%;
+            transform: rotate(5deg);
+            z-index: 1;
+        }
+
+        /* snow animation removed to keep background static */
+
+        @keyframes noise {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-1%, -1%); }
+            20% { transform: translate(1%, 1%); }
+            30% { transform: translate(-2%, -2%); }
+            40% { transform: translate(2%, 2%); }
+            50% { transform: translate(-1%, -1%); }
+            60% { transform: translate(1%, 1%); }
+            70% { transform: translate(-2%, -2%); }
+            80% { transform: translate(2%, 2%); }
+            90% { transform: translate(-1%, -1%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .welcome-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .welcome-container::before {
+            content: '⛷️';
+            position: absolute;
+            font-size: 2rem;
+            top: -2rem;
+            right: -1rem;
+            transform-origin: bottom left;
+        }
+
+        /* ride animation removed to keep emoji static */
+
+        @keyframes shine {
+            0% { transform: translateX(-200%); }
+            100% { transform: translateX(200%); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #fff;
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .welcome-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            filter: blur(5px);
+        }
+
+        .navigation {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navigation h3 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <h3>Navigate</h3>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="career.html">Career</a>
+            <a href="resume.html">Resume</a>
+            <a href="game.html">Game</a>
+        </div>
+    </nav>
+    
+    <div class="welcome-container">
+        <h1>Career Goals</h1>
+        <p></p>
+        <div class="career-section" style="margin-top:2rem; text-align:left;">
+            <h2 style="color:#fff; font-size:1.6rem; margin-bottom:1rem;">Career</h2>
+            <div style="display:flex; gap:2rem; align-items:flex-start; justify-content:space-between; max-width:760px;">
+                <!-- Left: paragraph -->
+                <div style="flex:1 1 55%; background: rgba(255,255,255,0.06); padding:1.5rem; border-radius:10px;">
+                    <p style="color:#fff; font-size:1.05rem; line-height:1.6; margin:0;">
+                        I’m working toward a career in property ownership and real estate management, building on what I’m learning through my business management degree at UMD Duluth. Real estate has always been a part of my life — my parents work in the industry, and growing up around it showed me how rewarding and dynamic the field can be. My goal is to eventually own and manage a range of properties, combining what I’ve learned from them with my own experience and education to build something long-term and meaningful.
+                    </p>
+                </div>
+
+                <!-- Right: two images with caption between them -->
+                <div style="flex:0 0 220px; display:flex; flex-direction:column; align-items:center; gap:0.8rem;">
+                    <img src="images/206 central ave.jpg" alt="206 Central Ave" style="width:220px; height:150px; object-fit:cover; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.25); border:2px solid rgba(255,255,255,0.08);">
+                    <div style="color:#fff; font-size:0.9rem; text-align:center; padding:0 0.4rem;">Pictures of one of my parents first large real estate purchases and one that I helped remodel and refurbish.</div>
+                    <img src="images/206 exterior.jpg" alt="206 Exterior" style="width:220px; height:150px; object-fit:cover; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.25); border:2px solid rgba(255,255,255,0.08);">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
